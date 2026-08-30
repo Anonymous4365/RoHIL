@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoHIL: Robust Human-in-the-Loop Robot Learning under Visual Variation</title>
+  <title>RoHIL: Source-Retentive Offline Adaptation of Human-in-the-Loop Robot Policies to Illumination Shift</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --surface:   #ffffff;
@@ -400,13 +400,13 @@
     </video>
     <div class="cover-scrim"></div>
     <div class="cover-copy">
-      <p class="cover-kicker">Offline fine-tuning · No extra real-robot interaction</p>
+      <p class="cover-kicker">Offline adaptation · No target-light interaction</p>
       <h1 class="cover-title">
-        RoHIL: Robust Human-in-the-Loop Robotic Reinforcement Learning Against Illumination Variations
+        RoHIL: Source-Retentive Offline Adaptation of Human-in-the-Loop Robot Policies to Illumination Shift
       </h1>
       <p class="cover-sub">
-        An offline fine-tuning framework that keeps HIL policies working when the robot moves to a
-        new workstation and the lights change — with no extra real-robot interaction.
+        World-model relighting, source-retentive replay, and frozen policy references adapt a trained
+        HIL-RL policy to changed illumination without additional target-light interaction.
       </p>
       <div class="cover-actions">
         <a href="#abstract" class="cta-button">Read Abstract</a>
@@ -423,32 +423,30 @@
   <div class="wrap--narrow">
     <div class="section-head">
       <p class="section-kicker">Abstract</p>
-      <h2 class="section-headline">A One-Shot HIL Run, Amortised Across Many Workstations</h2>
+      <h2 class="section-headline">Source-Retentive Adaptation Without Target-Light Interaction</h2>
     </div>
     <div class="prose">
       <p>
-        Human-in-the-loop reinforcement learning systems achieve near-perfect success on the workstation
-        where they are trained, but collapse when the same robot is moved to a workstation a few meters
-        away due to shifts in the visual input distribution caused by new lamp positions and window light.
-        Re-collecting demonstrations and re-running HIL on every workstation is incompatible with deployment,
-        and naively fine-tuning on shifted-light data triggers catastrophic forgetting of the source workstation.
-        To close this cross-domain gap, we present <strong>RoHIL</strong>, an offline fine-tuning framework
-        that uses no extra real-robot interaction.
+        Despite strong performance in contact-rich manipulation, human-in-the-loop reinforcement learning
+        (HIL-RL) remains vulnerable to visual distribution shifts. A policy that achieves near-perfect success
+        at its training workstation can fail at a workstation only a few meters away when changes in lamp
+        placement and window light alter its visual observations. Repeated demonstrations and HIL limit
+        deployment scalability, while naive shifted-light fine-tuning can forget the source policy. We present
+        <strong>RoHIL</strong> for offline fine-tuning without new real-robot interaction.
       </p>
       <p>
         <strong>RoHIL</strong> combines
-        (i)&nbsp;a <em>world-model-based image relighter</em> that re-synthesises the visual stream of
-        source-workstation trajectories under multiple virtual HDRI environments, leaving actions and
-        rewards real;
+        (i)&nbsp;a <em>world-model-based image relighter</em> that resynthesizes source trajectories under
+        virtual HDRI environments while retaining real actions and rewards;
         (ii)&nbsp;<em>Illumination-Retention Replay (IRR)</em>, a data-level anti-forgetting mechanism
         that interleaves relit adaptation transitions with original-light retention transitions to preserve
         source-workstation Bellman coverage; and
-        (iii)&nbsp;an <em>anchored Bellman&ndash;actor regulariser</em> that constrains representation
-        and policy drift from the original source-workstation policy.
+        (iii)&nbsp;an <em>anchored Bellman&ndash;actor regularizer</em> that constrains critic-value and
+        deterministic-action drift from the source policy.
         Across four real-robot manipulation tasks under significant cross-workstation illumination
         variations, <strong>RoHIL</strong> substantially improves shifted-light performance where standard
-        HIL-RL collapses, while preserving source-workstation performance&thinsp;&mdash;&thinsp;eliminating
-        the need to re-collect data and retrain for every new workstation and environment.
+        HIL-RL collapses while preserving source-workstation performance, eliminating the need to re-collect
+        data and retrain for every new workstation and environment.
       </p>
     </div>
   </div>
@@ -463,10 +461,10 @@
       <p class="section-lead">
         A HIL-SERL policy trained at one workstation reaches near-perfect success there, but moving the same
         robot a few metres away&nbsp;&mdash;&nbsp;under different lamp positions and daylight&nbsp;&mdash;&nbsp;
-        breaks it. Below: rollouts of the source-workstation policy on four tasks <strong>after</strong> illumination
-        shift, with no other change. Pixel jitter cannot reproduce these structured changes, demo re-collection
-        is incompatible with deployment, and naive fine-tuning destroys the source policy. <strong>RoHIL</strong>
-        is designed to close this gap without any new robot interaction.
+        breaks it. Below are rollouts of the source-workstation policy on four tasks <strong>after</strong> an
+        illumination shift, while task geometry, camera poses, dynamics, action semantics, and rewards remain
+        fixed. Generic image perturbations do not reproduce temporally consistent shadows, highlights, and
+        reflections. <strong>RoHIL</strong> adapts the recorded experience without target-light interaction.
       </p>
     </div>
     <p class="speed-note">All rollouts on this page are played at 3&times; real-time speed.</p>
@@ -481,7 +479,7 @@
         </div>
         <figcaption class="demo-caption">
           <span class="fig-label">(a) RAM Insertion.</span>
-          Source policy mis-aligns under shifted illumination.
+          Source policy fails under shifted illumination.
         </figcaption>
       </figure>
 
@@ -494,7 +492,7 @@
         </div>
         <figcaption class="demo-caption">
           <span class="fig-label">(b) USB Insertion.</span>
-          Critic over-estimates Q on relit pixels; insertion fails.
+          Source policy fails under shifted illumination.
         </figcaption>
       </figure>
 
@@ -507,7 +505,7 @@
         </div>
         <figcaption class="demo-caption">
           <span class="fig-label">(c) Circuit Breaker.</span>
-          Visual encoder drifts; gripper misses the latch.
+          Source policy fails under shifted illumination.
         </figcaption>
       </figure>
 
@@ -520,7 +518,7 @@
         </div>
         <figcaption class="demo-caption">
           <span class="fig-label">(d) Table Wiping.</span>
-          Specular highlights confuse object detection.
+          Source policy fails under shifted illumination.
         </figcaption>
       </figure>
     </div>
@@ -537,22 +535,19 @@
         Starting from an online-best HIL-SERL policy that degrades under lighting shifts, <strong>RoHIL</strong>
         runs an offline robust fine-tune in three coupled stages. The visual encoder is exposed to
         illumination-diverse evidence via world-model relighting, while replay-buffer balancing and
-        frozen-source anchors jointly suppress source-domain forgetting at the data, representation, and
-        policy levels.
+        frozen-source output references jointly suppress source-domain forgetting in Bellman support,
+        critic values, and deterministic actions.
       </p>
     </div>
 
     <figure class="figure">
-      <img src="images/method-1.png" alt="RoHIL framework overview." />
+      <img src="images/method_overview.jpg" alt="Overview of the RoHIL framework." />
       <figcaption>
         <strong>RoHIL overview.</strong>
-        (a)&nbsp;A world-model relighter re-synthesises the visual stream of source trajectories under
-        multiple HDRI environments while preserving actions and rewards.
-        (b)&nbsp;Offline robust fine-tune with critic
-        <em>L<sub>critic</sub> = L<sub>Bellman</sub> + L<sub>feat</sub></em> and actor
-        <em>L<sub>actor</sub> = L<sub>SAC</sub> + L<sub>mse</sub></em>, anchored on a frozen source policy.
-        (c)&nbsp;Illumination-Retention Replay buffers interleave relit adaptation and original-light
-        retention transitions to preserve source-workstation Bellman coverage.
+        A video-diffusion world-model prior relights recorded trajectories while retaining their physical
+        labels. Illumination-Retention Replay keeps nonexpert source transitions in Bellman updates while
+        adding relit transitions, and frozen critic and actor outputs constrain adaptation on demonstration
+        states. The bars in the diagram are schematic.
       </figcaption>
     </figure>
 
@@ -561,29 +556,28 @@
         <p class="stage-num">Stage 01</p>
         <h4>World-Model Relighting</h4>
         <p>
-          A diffusion-based HDRI-conditioned video relighter re-illuminates recorded RGB streams under
-          four virtual lighting environments. Actions, rewards, and termination labels stay real; only
-          the visual stream changes&nbsp;&mdash;&nbsp;giving illumination-diverse observations from a
-          single source-workstation collection.
+          Cosmos-Transfer1-DiffusionRenderer processes contiguous recorded camera streams under four HDRI
+          conditions: bright, dim, cool, and natural light. Proprioception, actions, rewards, termination
+          flags, view identity, and transition indices are retained; only the synchronized RGB fields change.
         </p>
       </div>
       <div class="stage">
         <p class="stage-num">Stage 02</p>
         <h4>Illumination-Retention Replay</h4>
         <p>
-          IRR keeps the RLPD 50/50 demo/RL split but inserts a retention coefficient
-          <em>α</em>: the RL half mixes original-light and relit transitions, preserving Bellman
-          coverage of the source workstation while supplying illumination-adaptation signal. Sweep
-          identifies <em>α&nbsp;=&nbsp;0.75</em> as the joint optimum.
+          IRR retains the RLPD 50/50 replay/demonstration split. Within the replay half, <em>α</em> controls
+          the probability of sampling source-policy replay; the demonstration half draws from original and
+          relit expert anchors. The USB development sweep selects <em>α&nbsp;=&nbsp;0.75</em>, which is fixed
+          for the other three tasks.
         </p>
       </div>
       <div class="stage">
         <p class="stage-num">Stage 03</p>
-        <h4>Anchored Bellman&ndash;Actor Regulariser</h4>
+        <h4>Frozen-Reference Critic&ndash;Actor Objective</h4>
         <p>
-          A frozen-source feature anchor (<em>L<sub>feat</sub></em>) constrains visual-encoder drift,
-          while a reference-action mean anchor (<em>L<sub>mse</sub></em>) regularises actor pre-tanh
-          means on expert states. Both anchors decay with training to allow late-stage plasticity.
+          On source and relit demonstration states, <em>L<sub>Qref</sub></em> preserves the frozen source
+          critics' values for recorded expert actions, while <em>L<sub>Aref</sub></em> preserves normalized
+          deterministic actions. Their shared weight decays linearly from 1 to 0.33 during adaptation.
         </p>
       </div>
     </div>
@@ -597,30 +591,32 @@
       <p class="section-kicker">Experimental Results</p>
       <h2 class="section-headline">Robust to a Full Sweep of Illumination Intensity</h2>
       <p class="section-lead">
-        We evaluate <strong>RoHIL</strong> against five HIL-compatible baselines (BC, ACT, HG-DAgger,
+        We evaluate <strong>RoHIL</strong> against five baselines (BC, ACT, HG-DAgger,
         HIL-SERL, IBRL) on four real-robot manipulation tasks under a controlled lighting-shift gradient.
-        <strong>RoHIL</strong> wins on every task at the headline 60% shift, and stays essentially flat
-        across the full intensity sweep where baselines decay roughly monotonically.
+        At physical light intensity 60, <strong>RoHIL</strong> records the highest success rate on every task.
+        Across intensities 10&ndash;100, its fixed-checkpoint success curve remains above the other evaluated
+        checkpoints. USB is the development task; the selected recipe is held fixed for the other tasks.
       </p>
     </div>
 
-    <h3 class="subhead">Lighting-shift gradient on all four tasks</h3>
+    <h3 class="subhead">Physical light-intensity sweep on all four tasks</h3>
     <figure class="figure">
-      <img src="images/inference_light_sweep_comparison.png" alt="Inference success across lighting-shift gradient." />
+      <img src="images/light_sweep.jpg" alt="Physical light-intensity sweep across four robot tasks." />
       <figcaption>
-        <strong>Lighting-shift sweep.</strong> Each column is one task; rows are success rate,
-        intervention rate, and mean episode duration. Horizontal axis: shift intensity from 0% to 100%.
-        <strong>RoHIL</strong> (dark blue) remains near saturation across the sweep, while HIL-SERL,
-        HG-DAgger, and IBRL all degrade roughly monotonically with shift intensity.
+        <strong>Physical light-intensity sweep.</strong> Each method&ndash;task&ndash;intensity point contains
+        30 attempts. Intensity 0 is the source setting, and intensities 10&ndash;100 cover shifted lighting.
+        Columns correspond to tasks; rows report autonomous success, intervention rate, and
+        successful-episode duration.
       </figcaption>
     </figure>
 
-    <h3 class="subhead">Cross-method comparison at 60% illumination shift</h3>
+    <h3 class="subhead">Cross-method comparison at light intensity 60</h3>
     <figure class="figure">
-      <img src="images/comparison_table.png" alt="Cross-method comparison table at 60% illumination shift." />
+      <img src="images/comparison_table.png" alt="Cross-method comparison table at physical light intensity 60." />
       <figcaption>
-        <strong>Headline at 60% shift</strong> (60 trajectories per cell). SR is success rate; T is
-        mean successful-episode duration in seconds. Best per task in bold.
+        <strong>System-level comparison at light intensity 60</strong> (60 attempts per cell). SR is success
+        rate; T is successful-episode duration in seconds, conditional on success. Training and augmentation
+        budgets are not matched, so this is a descriptive complete-system comparison. Best per task in bold.
         <strong>RoHIL</strong> reaches the highest SR on every task (RAM 1.00, USB 1.00, wiping 0.87,
         breaker 0.83), while baselines fall below 0.45 on RAM and below 0.5 on the breaker.
       </figcaption>
@@ -636,9 +632,9 @@
       <h2 class="section-headline">RoHIL Rollouts Under Shifted Lighting</h2>
       <p class="section-lead">
         Below are real-robot rollouts of the <strong>RoHIL</strong>-fine-tuned policy on each task,
-        executed under workstation lighting that the source policy fails on. The same offline framework
-        is used across all four tasks; no per-task tuning is applied beyond the source-workstation HIL-SERL
-        budgets reported in the paper.
+        executed under physical lighting shifts. The adaptation horizon and replay ratio are selected on USB
+        insertion at intensity 60, then held fixed for RAM insertion, table wiping, and circuit-breaker
+        actuation. Target-light rollouts are excluded from replay and learner updates.
       </p>
     </div>
     <p class="speed-note">All rollouts on this page are played at 3&times; real-time speed.</p>
@@ -668,7 +664,7 @@
         <figcaption class="demo-caption">
           <span class="fig-label">(b) USB Insertion.</span>
           <span class="success-count">100 consecutive successes</span><br>
-          Sub-millimetre socket alignment under cross-workstation light.
+          Sub-millimetre socket alignment under shifted lighting.
         </figcaption>
       </figure>
 
@@ -696,7 +692,7 @@
         <figcaption class="demo-caption">
           <span class="fig-label">(d) Table Wiping.</span>
           <span class="success-count">5 consecutive successes</span><br>
-          Long-horizon wiping under daylight + spotlight shift.
+          Long-horizon wiping under shifted lighting.
         </figcaption>
       </figure>
     </div>
@@ -710,10 +706,10 @@
       <p class="section-kicker">Experimental Setup</p>
       <h2 class="section-headline">Hardware, Cameras, and Lighting Conditions</h2>
       <p class="section-lead">
-        All experiments run on a Franka Emika Panda arm with wrist-mounted RealSense cameras and per-task
-        camera configurations. Cross-workstation illumination shift is realised by sweeping a discrete
-        intensity gradient that combines task-light spotlight reconfigurations and daylight-direction
-        changes.
+        All experiments use a Franka Emika Panda controlled at 10 Hz through six-dimensional end-effector
+        delta-twist commands. The first three tasks use two wrist-mounted Intel RealSense RGB streams;
+        table wiping adds a side view. Physical evaluation varies task-light intensity while task geometry,
+        camera poses, dynamics, action semantics, and rewards remain fixed.
       </p>
     </div>
 
@@ -723,23 +719,22 @@
         <p>
           <strong>Hardware setup.</strong> For each of the four tasks, we annotate the wrist cameras
           (red), workspace lights (yellow), and side cameras when present. Camera baselines and
-          light placement differ per task, but the same offline <strong>RoHIL</strong> pipeline applies
-          without modification.
+          light placement differ per task. The same adaptation recipe is used across all four tasks after
+          selection on USB insertion.
         </p>
       </div>
       <figure class="figure">
-        <img src="images/figure6-1.png" alt="Per-task hardware setup with camera placement." />
+        <img src="images/hardware_setup.jpg" alt="Per-task hardware setup with camera and task-light placement." />
       </figure>
     </div>
 
-    <h3 class="subhead">Illumination-shift gradient</h3>
+    <h3 class="subhead">Physical light-intensity gradient</h3>
     <figure class="figure">
-      <img src="images/light_intensities_2x5_compact_en.png" alt="Light-intensity gradient across the cross-workstation evaluation sweep." />
+      <img src="images/light_intensity_sweep.jpg" alt="RAM observations at physical light intensities 10 through 100." />
       <figcaption>
-        <strong>Lighting-shift gradient.</strong> Discrete steps along the deployment-time
-        illumination-shift sweep, including HDRI re-rendering, task-light spotlight reconfiguration,
-        and natural-window-light variations. The 60% shift is used as the headline cross-workstation
-        evaluation point in the cross-method comparison.
+        <strong>Physical lighting conditions.</strong> RAM observations at task-light intensities
+        10&ndash;100; source intensity 0 is omitted. Intensity 60 is used for the matched USB ablations
+        and the descriptive cross-method comparison.
       </figcaption>
     </figure>
   </div>

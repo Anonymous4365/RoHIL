@@ -278,6 +278,22 @@
     }
     .demo-caption { font-size: 14px; line-height: 1.6; color: var(--muted); }
     .demo-caption .fig-label { font-weight: 600; color: var(--text); }
+    #deployment { padding-top: clamp(40px, 6vh, 64px); }
+    #deployment video { object-fit: contain; }
+    .chapters:not([hidden]) {
+      display: flex; flex-wrap: wrap; gap: 4px 18px;
+      margin-top: 8px;
+    }
+    .chapters button {
+      border: 0; background: none; padding: 4px 0;
+      font: inherit; font-size: 13px; font-weight: 500;
+      color: #1967d2; cursor: pointer;
+    }
+    .chapters button:hover, .chapters button:focus-visible { text-decoration: underline; }
+    .chapters time {
+      margin-right: 5px; color: var(--muted);
+      font-variant-numeric: tabular-nums; font-weight: 400;
+    }
     .demo-fig.failure .fig-label::before {
       content: '';
       display: inline-block;
@@ -382,6 +398,7 @@
     <a class="site-navbar__brand" href="#top">RoHIL</a>
     <div class="site-navbar__links">
       <a class="site-navbar__link" href="#abstract">Abstract</a>
+      <a class="site-navbar__link" href="#deployment">Deployment</a>
       <a class="site-navbar__link" href="#motivation">Motivation</a>
       <a class="site-navbar__link" href="#framework">Framework</a>
       <a class="site-navbar__link" href="#results">Results</a>
@@ -410,6 +427,7 @@
       </p>
       <div class="cover-actions">
         <a href="#abstract" class="cta-button">Read Abstract</a>
+        <a href="#deployment" class="cta-button cta-button--ghost">Watch Deployment</a>
         <a href="#" class="cta-button cta-button--ghost cta-button--soon" aria-disabled="true">Paper · Coming soon</a>
         <a href="#" class="cta-button cta-button--ghost cta-button--soon" aria-disabled="true">Code · Coming soon</a>
       </div>
@@ -452,6 +470,60 @@
   </div>
 </section>
 
+<!-- ═══════════════════════ DEPLOYMENT ═══════════════════════ -->
+<section class="section" id="deployment">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="section-kicker">Real-World Deployment</p>
+      <h2 class="section-headline">RAM Insertion Across Four Workstations</h2>
+      <p class="section-lead">
+        We deployed <strong>RoHIL</strong> at two lab workstations, a public exhibition hall, and an active
+        production line (Fig.&nbsp;1). At all four sites, we used the same source data and adaptation
+        procedure without collecting new demonstrations or task labels.
+      </p>
+    </div>
+    <div class="demo-grid">
+      <figure class="demo-fig">
+        <div class="demo-frame">
+          <video controls playsinline preload="none" poster="images/factory_ram.jpg"
+                 aria-label="Factory RAM replacement with English narration and subtitles">
+            <source src="videos/01_factory_ram_replacement_narrated.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="demo-caption">
+          <span class="fig-label">(a) Factory RAM Replacement.</span> Narrated<br>
+          A thermal scan identifies an overheating module. The robot holds the parts tray
+          with one arm and replaces the module with the other.
+          <div class="chapters" role="group" aria-label="Factory video chapters" hidden>
+            <button type="button" data-start="14"><time datetime="PT14S">0:14</time>Thermal scan</button>
+            <button type="button" data-start="35"><time datetime="PT35S">0:35</time>Removal</button>
+            <button type="button" data-start="50.2"><time datetime="PT50.2S">0:50</time>Insertion</button>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="demo-fig">
+        <div class="demo-frame">
+          <video controls playsinline preload="none" poster="images/ram_sites.jpg"
+                 aria-label="Real-time RAM insertion at the four sites in Figure 1">
+            <source src="videos/02_cross_workstation_ram_insertion.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="demo-caption">
+          <span class="fig-label">(b) Cross-Workstation RAM Insertion.</span> 1&times; speed<br>
+          Compare lighting and backgrounds across the four sites, then watch the
+          gripper align and seat the module at each workstation.
+          <div class="chapters" role="group" aria-label="Workstation video chapters" hidden>
+            <button type="button" data-start="14"><time datetime="PT14S">0:14</time>Production line</button>
+            <button type="button" data-start="31.3"><time datetime="PT31.3S">0:31</time>Exhibition hall</button>
+            <button type="button" data-start="45"><time datetime="PT45S">0:45</time>Lab A</button>
+            <button type="button" data-start="60.3"><time datetime="PT60.3S">1:00</time>Lab B</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════ MOTIVATION ═══════════════════════ -->
 <section class="section" id="motivation">
   <div class="wrap">
@@ -467,7 +539,7 @@
         reflections. <strong>RoHIL</strong> adapts the recorded experience without target-light interaction.
       </p>
     </div>
-    <p class="speed-note">All rollouts on this page are played at 3&times; real-time speed.</p>
+    <p class="speed-note">Rollouts in this section are shown at 3&times; speed.</p>
 
     <div class="demo-grid">
       <figure class="demo-fig failure">
@@ -637,7 +709,7 @@
         actuation. Target-light rollouts are excluded from replay and learner updates.
       </p>
     </div>
-    <p class="speed-note">All rollouts on this page are played at 3&times; real-time speed.</p>
+    <p class="speed-note">Rollouts in this section are shown at 3&times; speed.</p>
 
     <div class="demo-grid">
       <figure class="demo-fig success">
@@ -760,6 +832,23 @@
     var reveal = function () { video.classList.add('is-visible'); };
     if (video.readyState >= 3 && !video.paused) reveal();
     video.addEventListener('playing', reveal);
+
+    var clips = document.querySelectorAll('#deployment video');
+    clips.forEach(function (clip) {
+      var chapters = clip.closest('figure').querySelector('.chapters');
+      chapters.hidden = false;
+      chapters.querySelectorAll('button').forEach(function (button) {
+        button.addEventListener('click', function () {
+          clip.currentTime = Number(button.dataset.start);
+          clip.play();
+        });
+      });
+      clip.addEventListener('play', function () {
+        clips.forEach(function (other) {
+          if (other !== clip) other.pause();
+        });
+      });
+    });
   })();
 </script>
 

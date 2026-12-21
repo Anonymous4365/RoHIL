@@ -77,23 +77,18 @@
     }
     .site-navbar__brand {
       font-size: 17px; font-weight: 700; letter-spacing: -.01em;
-      color: #fff;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, .45);
+      color: var(--text);
       transition: color .3s ease, text-shadow .3s ease;
     }
-    .site-navbar.is-solid .site-navbar__brand { color: var(--text); text-shadow: none; }
     .site-navbar__links { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); }
     .site-navbar__link {
       position: relative;
       font-size: 14px; font-weight: 500; line-height: 1.2;
-      color: rgba(255, 255, 255, .82);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, .4);
+      color: var(--muted);
       padding: .25rem 0;
       transition: color .2s ease;
     }
-    .site-navbar__link:hover { color: #fff; }
-    .site-navbar.is-solid .site-navbar__link { color: var(--muted); text-shadow: none; }
-    .site-navbar.is-solid .site-navbar__link:hover { color: var(--text); }
+    .site-navbar__link:hover { color: var(--text); }
     @media (max-width: 860px) { .site-navbar__links { display: none; } }
 
     /* ─────────── Cover hero ─────────── */
@@ -192,6 +187,11 @@
       box-shadow: none;
     }
     .cta-button--soon { cursor: default; pointer-events: none; opacity: .62; }
+    @media (max-width: 640px) {
+      .cover-actions { gap: 8px; }
+      .cta-button { font-size: 14px; min-height: 42px; padding: 0 16px; }
+      .cta-button--soon { min-height: 24px; border: 0; padding: 0 4px; font-size: 12px; }
+    }
     .cover-note {
       font-size: 12.5px;
       color: rgba(255, 255, 255, .55);
@@ -278,6 +278,10 @@
     }
     .demo-caption { font-size: 14px; line-height: 1.6; color: var(--muted); }
     .demo-caption .fig-label { font-weight: 600; color: var(--text); }
+    #overview { padding: clamp(32px, 5vh, 56px) 0; }
+    #overview .wrap--narrow { max-width: max(680px, 112svh); }
+    #overview .section-head { gap: 6px; margin-bottom: 20px; }
+    #overview .chapters { margin-top: 0; }
     #deployment { padding-top: clamp(40px, 6vh, 64px); }
     #deployment video { object-fit: contain; }
     .chapters:not([hidden]) {
@@ -397,6 +401,7 @@
   <div class="site-navbar__pill">
     <a class="site-navbar__brand" href="#top">RoHIL</a>
     <div class="site-navbar__links">
+      <a class="site-navbar__link" href="#overview">Video</a>
       <a class="site-navbar__link" href="#abstract">Abstract</a>
       <a class="site-navbar__link" href="#deployment">Deployment</a>
       <a class="site-navbar__link" href="#motivation">Motivation</a>
@@ -426,15 +431,44 @@
         HIL-RL policy to changed illumination without additional target-light interaction.
       </p>
       <div class="cover-actions">
-        <a href="#abstract" class="cta-button">Read Abstract</a>
+        <a href="#overview" class="cta-button">Watch Overview</a>
+        <a href="#abstract" class="cta-button cta-button--ghost">Read Abstract</a>
         <a href="#deployment" class="cta-button cta-button--ghost">Watch Deployment</a>
+      </div>
+      <div class="cover-actions">
         <a href="#" class="cta-button cta-button--ghost cta-button--soon" aria-disabled="true">Paper · Coming soon</a>
         <a href="#" class="cta-button cta-button--ghost cta-button--soon" aria-disabled="true">Code · Coming soon</a>
       </div>
-      <p class="cover-note">Real-robot rollout shown at 3× speed</p>
+      <p class="cover-note">Background rollout shown at 3× speed</p>
     </div>
   </div>
 </header>
+
+<!-- ═══════════════════════ PROJECT VIDEO ═══════════════════════ -->
+<section class="section" id="overview" aria-labelledby="overview-title">
+  <div class="wrap--narrow">
+    <div class="section-head">
+      <p class="section-kicker">Project Video · 3:38</p>
+      <h2 class="section-headline" id="overview-title">RoHIL Overview</h2>
+    </div>
+    <figure class="demo-fig">
+      <div class="demo-frame">
+        <video controls playsinline preload="none" poster="images/overview.jpg"
+               aria-label="RoHIL project overview with English subtitles">
+          <source src="videos/RoHIL.mp4" type="video/mp4" />
+          <a href="videos/RoHIL.mp4">Watch the RoHIL overview</a>
+        </video>
+      </div>
+      <figcaption class="chapters" aria-label="Overview chapters" hidden>
+        <button type="button" data-start="0"><time datetime="PT0S">0:00</time>Motivation</button>
+        <button type="button" data-start="25.5"><time datetime="PT25.5S">0:25</time>Method</button>
+        <button type="button" data-start="91"><time datetime="PT91S">1:31</time>Results</button>
+        <button type="button" data-start="144"><time datetime="PT144S">2:24</time>Four workstations</button>
+        <button type="button" data-start="179"><time datetime="PT179S">2:59</time>Factory deployment</button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- ═══════════════════════ ABSTRACT ═══════════════════════ -->
 <section class="section" id="abstract">
@@ -823,7 +857,7 @@
   (function () {
     var nav = document.getElementById('navbar');
     var onScroll = function () {
-      if (window.scrollY > window.innerHeight * 0.65) nav.classList.add('is-solid');
+      if (window.scrollY > 4) nav.classList.add('is-solid');
       else nav.classList.remove('is-solid');
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -834,7 +868,7 @@
     if (video.readyState >= 3 && !video.paused) reveal();
     video.addEventListener('playing', reveal);
 
-    var clips = document.querySelectorAll('#deployment video');
+    var clips = document.querySelectorAll('#overview video, #deployment video');
     clips.forEach(function (clip) {
       var chapters = clip.closest('figure').querySelector('.chapters');
       chapters.hidden = false;
